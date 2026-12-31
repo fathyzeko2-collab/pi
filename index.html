@@ -312,6 +312,44 @@ tr.need td{background:#fffbf3}
 .pr th{background:var(--tint);text-align:start;padding:5px 6px;border-bottom:1px solid #ddd;font-size:8.5pt}
 .pr td{padding:4px 6px;border-bottom:1px solid #eee}
 .pr footer{margin-top:12px;font-size:8pt;color:#666;border-top:1px solid #ddd;padding-top:6px}
+
+/* deep analysis */
+.subnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subtab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.subtab.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.colcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:13px 14px;margin-bottom:11px}
+.colh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.colname{font-weight:800;font-size:14.5px;margin-inline-end:6px}
+.colfield{font-size:11px;color:var(--ink-3);margin-inline-start:6px}
+.colmeta{font-size:11.5px;color:var(--ink-3)}
+.pill.cls{background:var(--tint);color:var(--brand-deep);border:1px solid var(--line)}
+.pill.cls-money{background:#eef7f0;color:var(--ok)}
+.pill.cls-date{background:#eef2fb;color:#2a4d8f}
+.pill.cls-id{background:#f6eefb;color:#6b3f8f}
+.stat-row.small>div{padding:7px 9px}
+.stat-row.small b{font-size:14px}
+.stat-row.small span{font-size:10.5px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:80px;margin:10px 0 4px}
+.hcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hbar{width:100%;background:var(--brand);border-radius:3px 3px 0 0;opacity:.85}
+.hcol span{font-size:8.5px;color:var(--ink-3);margin-top:3px;white-space:nowrap;transform:scale(.9)}
+.chips-inline{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.chip.sm{font-size:11px;padding:3px 9px;background:var(--tint);border-color:transparent}
+.anom{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--ink-3);border-radius:var(--r);padding:12px 14px;margin-bottom:9px}
+.anom-high{border-inline-start-color:var(--bad)}
+.anom-medium{border-inline-start-color:var(--warn)}
+.anom-low{border-inline-start-color:var(--brand)}
+.anom header{display:flex;gap:6px;margin-bottom:5px}
+.anom-t{font-weight:700;font-size:13.5px;margin:0 0 3px}
+.anom-w{font-size:12.5px;color:var(--ink-2);margin:0}
+.qa{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
+.qa-q{font-weight:800;font-size:14px;color:var(--brand-deep);margin-bottom:5px}
+.qa-a{font-size:13px;color:var(--ink);margin-bottom:7px}
+.qa-m{font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.trip{margin-bottom:10px}
+.trip-h{font-weight:700;font-size:12.5px;margin-bottom:4px;color:var(--brand)}
+.banner{background:#fff8e8;border:1px solid #f0dcae;border-radius:var(--r);padding:12px 14px;font-size:13px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2410,6 +2448,7 @@ BI.i18n = (function () {
     duplicates: { ar: 'التكرارات', en: 'Duplicates' },
     insights: { ar: 'التوصيات', en: 'Insights' },
     records: { ar: 'السجلات', en: 'Records' },
+    deep: { ar: 'تحليل عميق', en: 'Deep analysis' },
     assistant: { ar: 'المستشار', en: 'Assistant' },
     exportTab: { ar: 'التصدير', en: 'Export' },
     settings: { ar: 'الإعدادات', en: 'Settings' },
@@ -2523,6 +2562,36 @@ BI.i18n = (function () {
   };
   function kpiLabel(key, lang) { var e = KPI_LABELS[key]; return e ? (e[lang] || e.en) : key; }
 
+  var DEEP = {
+    dOverview: { ar: 'نظرة على البيانات', en: 'Dataset overview' },
+    dColumns: { ar: 'الأعمدة', en: 'Columns' },
+    dRelations: { ar: 'العلاقات', en: 'Relationships' },
+    dPatterns: { ar: 'الأنماط والشذوذ', en: 'Patterns & anomalies' },
+    dQuestions: { ar: 'أسئلة وأجوبة', en: 'Questions & answers' },
+    cls_money: { ar: 'مالي', en: 'Money' }, cls_qty: { ar: 'كمية', en: 'Quantity' }, cls_numeric: { ar: 'رقم', en: 'Number' },
+    cls_date: { ar: 'تاريخ', en: 'Date' }, cls_category: { ar: 'فئة', en: 'Category' }, cls_entity: { ar: 'كيان', en: 'Entity' },
+    cls_text: { ar: 'نص', en: 'Text' }, cls_id: { ar: 'معرّف', en: 'Identifier' },
+    sRows: { ar: 'الصفوف', en: 'Rows' }, sNonEmpty: { ar: 'غير فاضي', en: 'Non-empty' }, sUnique: { ar: 'قيم فريدة', en: 'Unique' },
+    sExcess: { ar: 'صفوف زيادة', en: 'Excess rows' }, sBlanks: { ar: 'فاضي', en: 'Empty' }, sSum: { ar: 'المجموع', en: 'Sum' },
+    sMean: { ar: 'المتوسط', en: 'Mean' }, sMedian: { ar: 'الوسيط', en: 'Median' }, sMin: { ar: 'أقل', en: 'Min' }, sMax: { ar: 'أكبر', en: 'Max' },
+    sSd: { ar: 'الانحراف المعياري', en: 'Std deviation' }, sRepeated: { ar: 'الأكثر تكرارًا', en: 'Most repeated' }, sLeast: { ar: 'الأقل تكرارًا', en: 'Least repeated' },
+    sInvalid: { ar: 'غير صالح', en: 'Invalid' }, sVariants: { ar: 'أشكال مختلفة للكتابة', en: 'Spelling variants' },
+    sOutliers: { ar: 'قيم شاذة', en: 'Outliers' }, sHist: { ar: 'التوزيع', en: 'Distribution' }, sTopRows: { ar: 'أعلى صفوف', en: 'Top rows' },
+    sPerMonth: { ar: 'شهريًا', en: 'Per month' }, sPerWeek: { ar: 'أسبوعيًا', en: 'Per week' }, sPerDay: { ar: 'يوميًا', en: 'Per day' },
+    sWeekday: { ar: 'حسب يوم الأسبوع', en: 'By weekday' }, sGaps: { ar: 'فجوات', en: 'Gaps' }, sSpan: { ar: 'المدة (أيام)', en: 'Span (days)' },
+    sWords: { ar: 'أشهر الكلمات', en: 'Common words' }, sCombos: { ar: 'التركيبات', en: 'Combinations' },
+    sGroup: { ar: 'المجموعة', en: 'Group' }, sCount: { ar: 'العدد', en: 'Count' }, sShare: { ar: 'النسبة', en: 'Share' },
+    confirmed: { ar: 'مؤكد', en: 'Confirmed' }, suspected: { ar: 'احتمالي', en: 'Suspected' },
+    links: { ar: 'علاقات بين الملفات', en: 'Links between files' },
+    noSalesNote: { ar: 'الملف ده مش فيه بيانات مبيعات، فالمؤشرات المالية مش هتتحسب. التحليل العميق لكل عمود شغال بالكامل — افتح تبويب "تحليل عميق".',
+                   en: 'This file has no sales data, so financial KPIs are not computed. The deep analysis of every column still runs in full — open the "Deep analysis" tab.' },
+    singleColumnNote: { ar: 'ملف بعمود واحد: التطبيق حلّل كل القيم، التكرار، الأسماء المتشابهة، والخلايا الفاضية.', en: 'A one-column file: every value, repeat, spelling variant and blank cell was analysed.' },
+    triplesTitle: { ar: 'تركيبات من ٣ أعمدة', en: 'Three-column combinations' },
+    corrTitle: { ar: 'ارتباط بين أعمدة رقمية', en: 'Numeric correlations' },
+    measureOn: { ar: 'مقابل', en: 'against' }
+  };
+  function deepT(k, lang) { var e = DEEP[k]; return e ? (lang === 'ar' ? e.ar : e.en) : k; }
+
   var ROLES = { sales: { ar: 'مبيعات', en: 'Sales' }, purchases: { ar: 'مشتريات', en: 'Purchases' }, customers: { ar: 'عملاء', en: 'Customers' }, suppliers: { ar: 'موردين', en: 'Suppliers' }, products: { ar: 'منتجات', en: 'Products' }, inventory: { ar: 'مخزون', en: 'Inventory' }, expenses: { ar: 'مصروفات', en: 'Expenses' }, payments: { ar: 'مدفوعات', en: 'Payments' }, employees: { ar: 'موظفين', en: 'Employees' }, visits: { ar: 'زيارات', en: 'Visits' }, unknown: { ar: 'غير معروف', en: 'Unknown' } };
 
   var METHODS = {
@@ -2565,7 +2634,7 @@ BI.i18n = (function () {
   function role(id, lang) { var e = ROLES[id]; return e ? (e[lang] || e.en) : id; }
   function segment(id, lang) { var e = SEGMENTS[id]; return e ? (e[lang] || e.en) : id; }
 
-  return { t: t, method: method, kpiLabel: kpiLabel, KPI_LABELS: KPI_LABELS, issueName: issueName, issueFix: issueFix, role: role, segment: segment, T: T, ROLES: ROLES, METHODS: METHODS, ISSUES: ISSUES, SEGMENTS: SEGMENTS };
+  return { t: t, deepT: deepT, DEEP: DEEP, method: method, kpiLabel: kpiLabel, KPI_LABELS: KPI_LABELS, issueName: issueName, issueFix: issueFix, role: role, segment: segment, T: T, ROLES: ROLES, METHODS: METHODS, ISSUES: ISSUES, SEGMENTS: SEGMENTS };
 })();
 if (typeof module !== 'undefined') module.exports = BI.i18n;
 
@@ -2941,7 +3010,7 @@ BI.ui = (function () {
 
   function nav() {
     if (S.screen !== 'dashboard') return '';
-    var tabs = [['overview', t('overview')], ['sales', t('sales')], ['purchases', t('purchases')], ['customers', t('customers')],
+    var tabs = [['overview', t('overview')], ['deep', t('deep')], ['sales', t('sales')], ['purchases', t('purchases')], ['customers', t('customers')],
       ['products', t('products')], ['financial', t('financial')], ['insights', t('insights')], ['assistant', t('assistant')],
       ['quality', t('quality')], ['duplicates', t('duplicates')], ['records', t('records')], ['exportTab', t('exportTab')], ['settings', t('settings')]];
     return '<nav class="tabs">' + tabs.map(function (x) {
@@ -3090,6 +3159,10 @@ BI.ui = (function () {
 
   function overviewTab() {
     var r = S.result, ins = S.insights;
+    if (!r.coverage.sales) {
+      return '<div class="banner"><span>' + esc(BI.i18n.deepT('noSalesNote', S.lang)) + '</span> <button class="btn sm primary" data-action="tab" data-tab="deep">' + esc(t('deep')) + '</button></div>' +
+        '<div class="kpis">' + r.kpis.filter(function (k) { return k.available; }).map(U.kpiCard).join('') + '</div>';
+    }
     var monthSeries = r.monthSeries.map(function (m) { return { key: m.key, value: m.sales }; });
     var top3 = ins.items.slice(0, 3);
     return kpiStrip() +
@@ -3223,7 +3296,7 @@ BI.ui = (function () {
   U.dashboardScreen = function () {
     if (!S.result) return '<div class="empty">' + esc(t('noData')) + '</div>';
     var tab = S.tab;
-    var body = tab === 'overview' ? U.overviewTab() : tab === 'sales' ? U.salesTab() : tab === 'purchases' ? U.purchasesTab()
+    var body = tab === 'overview' ? U.overviewTab() : tab === 'deep' ? U.deepTab() : tab === 'sales' ? U.salesTab() : tab === 'purchases' ? U.purchasesTab()
       : tab === 'customers' ? U.customersTab() : tab === 'products' ? U.productsTab() : tab === 'financial' ? U.financialTab()
       : tab === 'insights' ? U.insightsTab() : tab === 'assistant' ? U.assistantTab() : tab === 'quality' ? U.qualityTab()
       : tab === 'duplicates' ? U.dupesTab() : tab === 'records' ? U.recordsTab() : tab === 'exportTab' ? U.exportTab()
@@ -3498,6 +3571,7 @@ BI.ui = (function () {
           inconsistent: S.tables.reduce(function (a, tb) { return a.concat(tb.quality.inconsistent); }, [])
         };
         S.dupes = S.model.customerDupes;
+        S.deep = BI.deep.analyze(S.tables);
         S.result = BI.analytics.compute(S.model, S.filters);
         S.insights = BI.insights.build(S.result, { currency: S.settings.currency || '', dupes: S.dupes, quality: S.quality, lang: S.lang, model: S.model });
         S.screen = 'dashboard'; S.tab = 'overview'; S.busy = false;
@@ -3577,6 +3651,7 @@ BI.ui = (function () {
 
   function t(k) { return BI.i18n.t(k, S.lang); }
 
+  function L2(a, b) { return S.lang === 'ar' ? a : b; }
   function drill(dim, key) {
     var r = S.result; if (!r) return;
     var sales = r.records.sales, rows = [], head = [], title = key;
@@ -3588,6 +3663,22 @@ BI.ui = (function () {
     else if (dim === 'supplier') { rows = r.records.purchases.filter(function (x) { return x.supplier === key; }); head = [t('byMonth'), t('products'), t('value')]; rows = rows.map(function (x) { return [U.fmtDate(x.date), x.product || '', U.money(x.total)]; }); }
     else if (dim === 'expenseCategory') { rows = r.records.expenses.filter(function (x) { return x.category === key; }); head = [t('byMonth'), t('value'), S.lang === 'ar' ? 'ملاحظات' : 'Notes']; rows = rows.map(function (x) { return [U.fmtDate(x.date), U.money(x.amount), x.notes || '']; }); }
     else if (dim === 'segment') { rows = []; }
+    else if (dim && dim.indexOf('deepValue:') === 0) {
+      var pr = dim.split(':'), tb = (S.tables || []).filter(function (x) { return x.id === pr[1]; })[0];
+      if (tb) {
+        var cols = tb.columns.filter(function (c) { return c.field !== 'ignore'; });
+        head = [L2('الصف', 'Row')].concat(cols.map(function (c) { return c.header; }));
+        rows = tb.rows.map(function (r, i) { return { r: r, i: i }; })
+          .filter(function (o) { var v = o.r[pr[2]]; return String(v == null ? '' : v).trim() === String(key).trim(); })
+          .map(function (o) {
+            return [o.i + tb.headerRowOffset].concat(cols.map(function (c) {
+              var v = o.r[c.key];
+              return v instanceof Date ? C.isoDate(v) : (v == null ? '' : String(v));
+            }));
+          });
+        title = key + ' — ' + tb.fileName;
+      }
+    }
     else if (dim === 'weekday') { rows = sales.filter(function (x) { return x.date && String(x.date.getUTCDay()) === String(key); }); head = [t('byMonth'), t('customers'), t('value')]; rows = rows.map(function (x) { return [U.fmtDate(x.date), x.customer || '', U.money(x.total)]; }); }
     S.drill = { title: String(title), head: head, rows: rows };
     U.render();
@@ -3712,6 +3803,8 @@ BI.ui = (function () {
     if (!el) return;
     var a = el.getAttribute('data-action');
     if (a === 'tab') { S.tab = el.getAttribute('data-tab'); S.drill = null; U.render(); window.scrollTo(0, 0); }
+    else if (a === 'deep-tab') { S.deepTab = el.getAttribute('data-t'); U.render(); window.scrollTo(0, 0); }
+    else if (a === 'deep-table') { S.deepTable = +el.getAttribute('data-i'); U.render(); }
     else if (a === 'lang') { S.lang = S.lang === 'ar' ? 'en' : 'ar'; document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; if (S.model) U.recompute(); else U.render(); }
     else if (a === 'new') { S.screen = 'upload'; S.tables = []; S.model = null; S.result = null; S.insights = null; S.files = []; S.sessionId = null; S.tab = 'overview'; S.drill = null; U.render(); }
     else if (a === 'filters') { S.drawer = S.drawer === 'filters' ? null : 'filters'; U.render(); }
@@ -3867,6 +3960,821 @@ BI.ui = (function () {
 
   Object.assign(U, { drill: drill, saveSession: saveSession, openSession: openSession, boot: boot, ask: ask, exportExcel: exportExcel });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+/* 13-deep.js */
+/* Deep analysis engine: every column alone, then every useful pair, then the whole dataset. */
+BI.deep = (function () {
+  'use strict';
+  var C = BI.core;
+
+  var ID_FIELDS = { phone: 1, email: 1, code: 1, invoiceNo: 1 };
+  var ENTITY_FIELDS = { customerName: 1, supplierName: 1, productName: 1, doctorName: 1, pharmacyName: 1, shopName: 1, employeeName: 1, salesRep: 1 };
+  var CAT_FIELDS = { category: 1, city: 1, region: 1, country: 1, branch: 1, segment: 1, status: 1 };
+
+  function classOf(col, values) {
+    if (ID_FIELDS[col.field]) return 'id';
+    if (col.kind === 'money') return 'money';
+    if (col.kind === 'qty') return 'qty';
+    if (col.kind === 'date') return 'date';
+    if (ENTITY_FIELDS[col.field]) return 'entity';
+    if (CAT_FIELDS[col.field]) return 'category';
+    var p = BI.semantic.profile(values);
+    if (p.numericRatio > 0.85) return 'numeric';
+    if (p.dateRatio > 0.7) return 'date';
+    if (p.uniqRatio < 0.35 && p.nonNull > 4) return 'category';
+    return 'text';
+  }
+
+  function blank(v) { return v == null || String(v).trim() === ''; }
+  function freq(values) {
+    var m = new Map();
+    values.forEach(function (v) {
+      if (blank(v)) return;
+      var k = String(v).trim();
+      m.set(k, (m.get(k) || 0) + 1);
+    });
+    return Array.from(m.entries()).map(function (e) { return { value: e[0], count: e[1] }; })
+      .sort(function (a, b) { return b.count - a.count || (a.value < b.value ? -1 : 1); });
+  }
+  function words(values) {
+    var stop = { 'في': 1, 'من': 1, 'على': 1, 'الى': 1, 'إلى': 1, 'عن': 1, 'the': 1, 'and': 1, 'of': 1, 'for': 1, 'st': 1, 'ش': 1, 'شارع': 1, 'ال': 1 };
+    var m = new Map();
+    values.forEach(function (v) {
+      if (blank(v)) return;
+      C.norm(String(v)).split(/[\s,.\-\/()]+/).forEach(function (w) {
+        if (w.length < 3 || stop[w] || /^\d+$/.test(w)) return;
+        m.set(w, (m.get(w) || 0) + 1);
+      });
+    });
+    return Array.from(m.entries()).map(function (e) { return { word: e[0], count: e[1] }; }).sort(function (a, b) { return b.count - a.count; }).slice(0, 8);
+  }
+
+  function numericStats(nums) {
+    var s = nums.slice().sort(function (a, b) { return a - b; });
+    var n = s.length;
+    if (!n) return null;
+    var sum = C.sum(s), mean = sum / n;
+    var q1 = C.quantile(s, 0.25), q3 = C.quantile(s, 0.75), iqr = q3 - q1;
+    var lo = q1 - 1.5 * iqr, hi = q3 + 1.5 * iqr;
+    return {
+      count: n, sum: sum, mean: mean, median: C.quantile(s, 0.5), min: s[0], max: s[n - 1],
+      range: s[n - 1] - s[0], sd: C.stdev(s), q1: q1, q3: q3,
+      zeros: s.filter(function (v) { return v === 0; }).length,
+      negatives: s.filter(function (v) { return v < 0; }).length,
+      bounds: { lo: lo, hi: hi }
+    };
+  }
+
+  function hist(nums, bins) {
+    if (!nums.length) return [];
+    var min = Math.min.apply(null, nums), max = Math.max.apply(null, nums);
+    if (min === max) return [{ from: min, to: max, count: nums.length }];
+    var w = (max - min) / bins, out = [];
+    for (var i = 0; i < bins; i++) out.push({ from: min + i * w, to: min + (i + 1) * w, count: 0 });
+    nums.forEach(function (v) { var k = Math.min(bins - 1, Math.floor((v - min) / w)); out[k].count++; });
+    return out;
+  }
+
+  /* ---------- one column ---------- */
+  function profileColumn(table, col) {
+    var values = table.rows.map(function (r) { return r[col.key]; });
+    var rows = values.length;
+    var cls = classOf(col, values);
+    var nonEmpty = values.filter(function (v) { return !blank(v); });
+    var f = freq(values);
+    var uniq = f.length;
+    var dupOccur = f.filter(function (x) { return x.count > 1; }).reduce(function (a, x) { return a + x.count; }, 0);
+    var excess = nonEmpty.length - uniq;
+    var out = {
+      key: col.key, header: col.header, field: col.field, kind: col.kind, cls: cls,
+      rows: rows, nonEmpty: nonEmpty.length, blanks: rows - nonEmpty.length,
+      blanksPct: rows ? (rows - nonEmpty.length) / rows : 0,
+      unique: uniq, uniquePct: nonEmpty.length ? uniq / nonEmpty.length : 0,
+      duplicateRows: dupOccur, excess: Math.max(0, excess),
+      top: f.slice(0, 8).map(function (x) { return { value: x.value, count: x.count, pct: x.count / (nonEmpty.length || 1) }; }),
+      bottom: f.slice(-5).reverse().map(function (x) { return { value: x.value, count: x.count, pct: x.count / (nonEmpty.length || 1) }; }),
+      freqCount: f.length,
+      rowsOf: function (val) {
+        var idx = [];
+        values.forEach(function (v, i) { if (String(v).trim() === String(val).trim()) idx.push(i + table.headerRowOffset); });
+        return idx;
+      }
+    };
+
+    if (cls === 'money' || cls === 'qty' || cls === 'numeric') {
+      var pairs = [];
+      values.forEach(function (v, i) { var n = C.parseNumber(v); if (n != null) pairs.push({ v: n, row: i + table.headerRowOffset }); });
+      var nums = pairs.map(function (p) { return p.v; });
+      out.numeric = numericStats(nums);
+      out.hist = hist(nums, 8);
+      if (out.numeric) {
+        out.numeric.outliers = pairs.filter(function (p) { return p.v > out.numeric.bounds.hi || p.v < out.numeric.bounds.lo; }).slice(0, 40);
+        out.numeric.repeated = freq(nums).filter(function (x) { return x.count > 1; }).slice(0, 8);
+        out.numeric.topRows = pairs.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 5);
+        out.numeric.bottomRows = pairs.slice().sort(function (a, b) { return a.v - b.v; }).slice(0, 5);
+      }
+      out.unparsed = values.filter(function (v) { return !blank(v) && C.parseNumber(v) == null; }).length;
+    }
+
+    if (cls === 'date') {
+      var dp = [];
+      values.forEach(function (v, i) {
+        if (blank(v)) return;
+        var d = C.parseDate(v);
+        if (d.date) dp.push({ d: d.date, row: i + table.headerRowOffset });
+      });
+      dp.sort(function (a, b) { return a.d - b.d; });
+      var perDay = new Map(), perMonth = new Map(), perWeek = new Map(), perWd = [0, 0, 0, 0, 0, 0, 0];
+      dp.forEach(function (x) {
+        var dk = C.dayKey(x.d), mk = C.monthKey(x.d);
+        perDay.set(dk, (perDay.get(dk) || 0) + 1);
+        perMonth.set(mk, (perMonth.get(mk) || 0) + 1);
+        var wk = weekKey(x.d);
+        perWeek.set(wk, (perWeek.get(wk) || 0) + 1);
+        perWd[x.d.getUTCDay()]++;
+      });
+      var monthsSorted = Array.from(perMonth.entries()).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+      out.dates = {
+        parsed: dp.length, unparsed: values.length - nonEmpty.length - (nonEmpty.length - dp.length) + (values.length - nonEmpty.length) - (values.length - nonEmpty.length),
+        min: dp.length ? dp[0].d : null, max: dp.length ? dp[dp.length - 1].d : null,
+        spanDays: dp.length ? Math.round((dp[dp.length - 1].d - dp[0].d) / 864e5) : 0,
+        perDay: Array.from(perDay.entries()).map(function (e) { return { key: e[0], count: e[1] }; }),
+        perWeek: Array.from(perWeek.entries()).sort(function (a, b) { return a[0] < b[0] ? -1 : 1 }).map(function (e) { return { key: e[0], count: e[1] }; }),
+        perMonth: monthsSorted.map(function (e) { return { key: e[0], count: e[1] }; }),
+        weekday: perWd,
+        repeatedDays: Array.from(perDay.values()).filter(function (c) { return c > 1; }).length,
+        gaps: gapsBetween(dp.map(function (x) { return x.d; })),
+        trend: monthsSorted.length > 1 ? C.linreg(monthsSorted.map(function (e) { return e[1]; })) : null
+      };
+      out.dates.invalid = values.filter(function (v, i) { return !blank(v) && !C.parseDate(v).date; }).length;
+    }
+
+    if (cls === 'id') {
+      var bad = [];
+      values.forEach(function (v, i) {
+        if (blank(v)) return;
+        var s = String(v).trim();
+        if (col.field === 'phone') { var dg = C.toAsciiDigits(s).replace(/\D/g, ''); if (dg.length < 7 || dg.length > 15) bad.push({ row: i + table.headerRowOffset, value: s, why: 'length' }); }
+        else if (col.field === 'email') { if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(s)) bad.push({ row: i + table.headerRowOffset, value: s, why: 'format' }); }
+        else if (!/^[A-Za-z0-9\-\/_.]+$/.test(s)) bad.push({ row: i + table.headerRowOffset, value: s, why: 'chars' });
+      });
+      out.ids = {
+        invalid: bad.slice(0, 30), invalidCount: bad.length,
+        repeated: f.filter(function (x) { return x.count > 1; }).slice(0, 10),
+        normalizedRepeats: (col.field === 'phone' ? (function () {
+          var m = new Map();
+          values.forEach(function (v, i) { if (blank(v)) return; var k = C.normPhone(v); if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(i + table.headerRowOffset); });
+          return Array.from(m.entries()).filter(function (e) { return e[1].length > 1; }).slice(0, 10).map(function (e) { return { value: e[0], rows: e[1] }; });
+        })() : [])
+      };
+    }
+
+    if (cls === 'text' || cls === 'entity' || cls === 'category') {
+      var variants = [];
+      var byNorm = new Map();
+      nonEmpty.forEach(function (v) {
+        var k = C.norm(String(v)); if (!k) return;
+        if (!byNorm.has(k)) byNorm.set(k, new Set());
+        byNorm.get(k).add(String(v).trim());
+      });
+      byNorm.forEach(function (set, k) { if (set.size > 1) variants.push({ key: k, variants: Array.from(set) }); });
+      out.text = {
+        avgLen: nonEmpty.length ? C.mean(nonEmpty.map(function (v) { return String(v).length; })) : 0,
+        minLen: nonEmpty.length ? Math.min.apply(null, nonEmpty.map(function (v) { return String(v).length; })) : 0,
+        maxLen: nonEmpty.length ? Math.max.apply(null, nonEmpty.map(function (v) { return String(v).length; })) : 0,
+        commonWords: words(values),
+        variants: variants.slice(0, 12),
+        variantCount: variants.length,
+        numericOnly: values.filter(function (v) { return !blank(v) && /^[\d\s.,\-+]+$/.test(C.toAsciiDigits(String(v))); }).length,
+        unusual: values.map(function (v, i) { return { v: v, row: i + table.headerRowOffset }; })
+          .filter(function (x) { return !blank(x.v) && String(x.v).trim().length <= 1; }).slice(0, 10)
+      };
+    }
+    return out;
+  }
+
+  function weekKey(d) {
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    var wk = Math.ceil(((t - y0) / 864e5 + 1) / 7);
+    return t.getUTCFullYear() + '-W' + (wk < 10 ? '0' + wk : wk);
+  }
+  function gapsBetween(dates) {
+    if (dates.length < 3) return [];
+    var gaps = [];
+    for (var i = 1; i < dates.length; i++) {
+      var g = Math.round((dates[i] - dates[i - 1]) / 864e5);
+      if (g > 1) gaps.push({ from: C.isoDate(dates[i - 1]), to: C.isoDate(dates[i]), days: g });
+    }
+    return gaps.sort(function (a, b) { return b.days - a.days; }).slice(0, 5);
+  }
+
+  /* ---------- relationships ---------- */
+  function dimScore(p) {
+    if (p.cls === 'id') return -1;
+    if (p.cls === 'date' || p.cls === 'money' || p.cls === 'qty' || p.cls === 'numeric') return -1;
+    if (p.unique < 2) return -1;
+    var ratio = p.unique / Math.max(1, p.nonEmpty);
+    if (ratio > 0.9 && p.cls !== 'entity') return -1;      // free text / ids
+    var score = 10;
+    if (ENTITY_FIELDS[p.field]) score += 12;
+    if (CAT_FIELDS[p.field]) score += 9;
+    if (p.cls === 'category') score += 6;
+    if (p.unique > 60) score -= 6;
+    if (p.unique > 200) score -= 10;
+    if (p.cls === 'entity' && p.unique > 400) score -= 6;
+    return score;
+  }
+  function measureScore(p) {
+    if (p.cls === 'money') return 10;
+    if (p.cls === 'qty') return 8;
+    if (p.cls === 'numeric') return 6;
+    return -1;
+  }
+
+  function groupStats(rows, dimKey, measKey, headerOffset) {
+    var m = new Map();
+    rows.forEach(function (r, i) {
+      var d = r[dimKey]; if (blank(d)) return;
+      var k = String(d).trim();
+      var mv = measKey ? C.parseNumber(r[measKey]) : null;
+      if (!m.has(k)) m.set(k, { key: k, count: 0, sum: 0, n: 0, min: null, max: null });
+      var o = m.get(k); o.count++;
+      if (mv != null) { o.sum += mv; o.n++; if (o.min == null || mv < o.min) o.min = mv; if (o.max == null || mv > o.max) o.max = mv; }
+    });
+    var arr = Array.from(m.values());
+    arr.forEach(function (o) { o.mean = o.n ? o.sum / o.n : null; });
+    return arr.sort(function (a, b) { return measKey ? b.sum - a.sum : b.count - a.count; });
+  }
+
+  function pearson(a, b) {
+    var n = a.length; if (n < 3) return 0;
+    var ma = C.mean(a), mb = C.mean(b), num = 0, da = 0, db = 0;
+    for (var i = 0; i < n; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) * (a[i] - ma); db += (b[i] - mb) * (b[i] - mb); }
+    return (da && db) ? num / Math.sqrt(da * db) : 0;
+  }
+
+  function relationships(table, profiles) {
+    var dims = profiles.filter(function (p) { return dimScore(p) > 0; })
+      .sort(function (a, b) { return dimScore(b) - dimScore(a); }).slice(0, 6);
+    var meas = profiles.filter(function (p) { return measureScore(p) > 0; })
+      .sort(function (a, b) { return measureScore(b) - measureScore(a); }).slice(0, 4);
+    var dates = profiles.filter(function (p) { return p.cls === 'date' && p.dates && p.dates.parsed > 1; });
+    var out = { dimMeasures: [], dimPairs: [], dateMeasures: [], numCorr: [] };
+
+    dims.forEach(function (d) {
+      meas.forEach(function (mz) {
+        var g = groupStats(table.rows, d.key, mz.key, table.headerRowOffset);
+        if (g.length < 2) return;
+        var withMeas = g.filter(function (x) { return x.n > 0; });
+        if (!withMeas.length) return;
+        var total = C.sum(g.map(function (x) { return x.sum; }));
+        out.dimMeasures.push({
+          dim: d, meas: mz, groups: g.length, total: total,
+          top: g.slice(0, 6).map(function (x) { return { key: x.key, count: x.count, sum: x.sum, mean: x.mean }; }),
+          bottom: g.slice(-4).reverse().map(function (x) { return { key: x.key, count: x.count, sum: x.sum, mean: x.mean }; }),
+          bestMean: withMeas.slice().sort(function (a, b) { return b.mean - a.mean; })[0],
+          worstMean: withMeas.slice().sort(function (a, b) { return a.mean - b.mean; })[0],
+          share: total ? g.slice(0, 3).reduce(function (a, x) { return a + x.sum; }, 0) / total : 0
+        });
+      });
+    });
+
+    for (var i = 0; i < dims.length; i++) {
+      for (var j = i + 1; j < dims.length; j++) {
+        var a = dims[i], b = dims[j];
+        var combos = a.unique * b.unique;
+        if (combos > 4000) continue;
+        var m = new Map();
+        table.rows.forEach(function (r) {
+          var x = r[a.key], y = r[b.key];
+          if (blank(x) || blank(y)) return;
+          var k = String(x).trim() + '\\u0001' + String(y).trim();
+          m.set(k, (m.get(k) || 0) + 1);
+        });
+        var arr = Array.from(m.entries()).map(function (e) { var p = e[0].split('\\u0001'); return { a: p[0], b: p[1], count: e[1] }; })
+          .sort(function (x, y) { return y.count - x.count; });
+        if (!arr.length) return;
+        out.dimPairs.push({
+          a: a, b: b, combinations: arr.length, rows: table.rows.length,
+          coverage: arr.length ? (arr.length / (a.unique * b.unique)) : 0,
+          top: arr.slice(0, 8),
+          exclusive: arr.filter(function (x) { return x.count === 1; }).length
+        });
+      }
+    }
+
+    dates.forEach(function (d) {
+      meas.forEach(function (mz) {
+        var byMonth = new Map();
+        table.rows.forEach(function (r) {
+          var dd = C.parseDate(r[d.key]); if (!dd.date) return;
+          var mv = C.parseNumber(r[mz.key]); if (mv == null) return;
+          var k = C.monthKey(dd.date);
+          byMonth.set(k, (byMonth.get(k) || 0) + mv);
+        });
+        var series = Array.from(byMonth.entries()).sort(function (x, y) { return x[0] < y[0] ? -1 : 1; }).map(function (e) { return { key: e[0], value: e[1] }; });
+        if (series.length < 2) return;
+        var reg = C.linreg(series.map(function (s) { return s.value; }));
+        var first = series[0], last = series[series.length - 1];
+        var lastKey = series[series.length - 1].key;
+        var maxDate = table.rows.reduce(function (m, r) { var dd = C.parseDate(r[d.key]); return dd.date && (!m || dd.date > m) ? dd.date : m; }, null);
+        var partial = maxDate && C.monthKey(maxDate) === lastKey && maxDate.getUTCDate() < 26;
+        out.dateMeasures.push({ date: d, meas: mz, series: series, trend: reg, partial: partial, growth: first.value ? (last.value - first.value) / Math.abs(first.value) : null, first: first, last: last });
+      });
+    });
+
+    var numCols = profiles.filter(function (p) { return p.numeric && p.cls !== 'id' && p.cls !== 'qty'; }).slice(0, 6);
+    for (var x1 = 0; x1 < numCols.length; x1++) {
+      for (var y1 = x1 + 1; y1 < numCols.length; y1++) {
+        var A = [], B = [];
+        table.rows.forEach(function (r) {
+          var v1 = C.parseNumber(r[numCols[x1].key]), v2 = C.parseNumber(r[numCols[y1].key]);
+          if (v1 != null && v2 != null) { A.push(v1); B.push(v2); }
+        });
+        if (A.length < 8) continue;
+        var r = pearson(A, B);
+        if (Math.abs(r) >= 0.3) out.numCorr.push({ a: numCols[x1], b: numCols[y1], r: r, n: A.length });
+      }
+    }
+    out.numCorr.sort(function (p, q) { return Math.abs(q.r) - Math.abs(p.r); });
+    return out;
+  }
+
+  /* three-column combinations, only where they add something */
+  function triples(table, profiles) {
+    var dims = profiles.filter(function (p) { return dimScore(p) > 6; }).slice(0, 4);
+    var meas = profiles.filter(function (p) { return measureScore(p) > 0; }).slice(0, 1);
+    var out = [];
+    for (var i = 0; i < dims.length; i++) {
+      for (var j = i + 1; j < dims.length; j++) {
+        for (var k = j + 1; k < dims.length; k++) {
+          var a = dims[i], b = dims[j], c = dims[k];
+          if (a.unique * b.unique * c.unique > 20000) continue;
+          var m = new Map();
+          table.rows.forEach(function (r) {
+            var x = r[a.key], y = r[b.key], z = r[c.key];
+            if (blank(x) || blank(y) || blank(z)) return;
+            var key = String(x).trim() + ' | ' + String(y).trim() + ' | ' + String(z).trim();
+            var mv = meas.length ? C.parseNumber(r[meas[0].key]) : null;
+            if (!m.has(key)) m.set(key, { key: key, count: 0, sum: 0 });
+            var o = m.get(key); o.count++; if (mv != null) o.sum += mv;
+          });
+          var arr = Array.from(m.values()).sort(function (x, y) { return y.count - x.count; });
+          if (arr.length < 3) continue;
+          out.push({ cols: [a, b, c], meas: meas[0] || null, combinations: arr.length, top: arr.slice(0, 6), single: arr.filter(function (x) { return x.count === 1; }).length });
+          if (out.length >= 3) return out;
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ---------- anomalies ---------- */
+  function anomalies(table, profiles, rel) {
+    var out = [];
+    function add(o) { out.push(o); }
+    profiles.forEach(function (p) {
+      if (p.blanksPct > 0.2 && p.rows >= 10) add({
+        id: 'blanks:' + p.header, kind: 'confirmed', severity: p.blanksPct > 0.5 ? 'high' : 'medium',
+        ar: 'العمود "' + p.header + '" فيه ' + p.blanks + ' خلية فاضية (' + Math.round(p.blanksPct * 100) + '%).',
+        en: 'Column "' + p.header + '" has ' + p.blanks + ' empty cells (' + Math.round(p.blanksPct * 100) + '%).',
+        why: { ar: 'النقص في عمود مؤثر بيقلل دقة أي تحليل بيعتمد عليه.', en: 'Gaps in an influential column reduce the accuracy of any analysis that uses it.' },
+        rows: []
+      });
+      if (p.unique === 1 && p.nonEmpty > 3) add({
+        id: 'constant:' + p.header, kind: 'confirmed', severity: 'low',
+        ar: 'العمود "' + p.header + '" فيه قيمة واحدة بس: "' + p.top[0].value + '".',
+        en: 'Column "' + p.header + '" holds a single value: "' + p.top[0].value + '".',
+        why: { ar: 'عمود ثابت مابيضيفش معلومة، لكنه ممكن يكون فلتر مفيد.', en: 'A constant column adds no information, though it can still be a useful filter.' },
+        rows: []
+      });
+      if (p.top.length && p.top[0].pct > 0.6 && p.unique > 1 && p.cls !== 'id') add({
+        id: 'dominant:' + p.header, kind: 'confirmed', severity: 'medium',
+        ar: 'قيمة واحدة بتمثل ' + Math.round(p.top[0].pct * 100) + '% من "' + p.header + '": "' + p.top[0].value + '".',
+        en: 'One value is ' + Math.round(p.top[0].pct * 100) + '% of "' + p.header + '": "' + p.top[0].value + '".',
+        why: { ar: 'التركيز الشديد معناه إن أي تغيير في القيمة دي بيأثر على النتيجة كلها.', en: 'Heavy concentration means a change in that one value moves the whole result.' },
+        rows: p.top[0] ? p.rowsOf(p.top[0].value).slice(0, 20) : []
+      });
+      var priceList = p.unique <= 10 && p.rows > 30;
+      var tooMany = p.numeric && p.numeric.outliers && p.numeric.outliers.length > Math.max(5, p.rows * 0.05);
+      if (p.numeric && p.numeric.outliers && p.numeric.outliers.length && !priceList && !tooMany) add({
+        id: 'outliers:' + p.header, kind: 'suspected', severity: p.numeric.outliers.length > 5 ? 'medium' : 'low',
+        ar: p.numeric.outliers.length + ' قيمة شاذة في "' + p.header + '" (خارج ' + Math.round(p.numeric.bounds.lo) + ' إلى ' + Math.round(p.numeric.bounds.hi) + ').',
+        en: p.numeric.outliers.length + ' outlier values in "' + p.header + '" (outside ' + Math.round(p.numeric.bounds.lo) + ' to ' + Math.round(p.numeric.bounds.hi) + ').',
+        why: { ar: 'القيم الشاذة ممكن تكون غلط إدخال أو صفقة حقيقية كبيرة — لازم تراجعها بنفسك.', en: 'Outliers are either data-entry errors or genuinely large deals; they need your eye.' },
+        rows: p.numeric.outliers.slice(0, 20).map(function (o) { return o.row; })
+      });
+      if (p.ids && p.ids.normalizedRepeats && p.ids.normalizedRepeats.length) add({
+        id: 'idrep:' + p.header, kind: 'confirmed', severity: 'medium',
+        ar: 'نفس الرقم مكتوب بأكتر من شكل في "' + p.header + '" (' + p.ids.normalizedRepeats.length + ' حالة).',
+        en: 'The same number appears in several formats in "' + p.header + '" (' + p.ids.normalizedRepeats.length + ' cases).',
+        why: { ar: 'ده بيخلي نفس الشخص يتحسب عميلين مختلفين.', en: 'This makes one person count as two different customers.' },
+        rows: p.ids.normalizedRepeats.reduce(function (a, x) { return a.concat(x.rows); }, []).slice(0, 20)
+      });
+      if (p.text && p.text.variantCount) add({
+        id: 'variants:' + p.header, kind: 'confirmed', severity: 'low',
+        ar: p.text.variantCount + ' اسم/قيمة في "' + p.header + '" مكتوبة بأكتر من شكل.',
+        en: p.text.variantCount + ' values in "' + p.header + '" are written in more than one form.',
+        why: { ar: 'الاختلاف في الكتابة بيقسّم نفس العميل أو المنتج على أكتر من سطر.', en: 'Spelling differences split one customer or product across several rows.' },
+        rows: []
+      });
+      if (p.dates && p.dates.invalid) add({
+        id: 'baddate:' + p.header, kind: 'confirmed', severity: 'medium',
+        ar: p.dates.invalid + ' تاريخ غير صالح في "' + p.header + '".',
+        en: p.dates.invalid + ' invalid dates in "' + p.header + '".',
+        why: { ar: 'التواريخ الغلط بتخرج من أي تحليل زمني من غير ما تنبهك.', en: 'Bad dates silently drop out of every time-based analysis.' },
+        rows: []
+      });
+    });
+    rel.dateMeasures.forEach(function (dm) {
+      var s = dm.series;
+      for (var i = 1; i < s.length; i++) {
+        var prev = s[i - 1].value, cur = s[i].value;
+        if (prev > 0 && Math.abs(cur - prev) / prev > 0.6) add({
+          id: 'swing:' + dm.meas.header + ':' + s[i].key, kind: 'suspected', severity: 'medium',
+          ar: 'تغير كبير في "' + dm.meas.header + '" شهر ' + s[i].key + ': من ' + Math.round(prev) + ' إلى ' + Math.round(cur) + ' (' + (prev ? Math.round((cur - prev) / prev * 100) : 0) + '%).',
+          en: 'Sharp change in "' + dm.meas.header + '" in ' + s[i].key + ': ' + Math.round(prev) + ' to ' + Math.round(cur) + ' (' + (prev ? Math.round((cur - prev) / prev * 100) : 0) + '%).',
+          why: { ar: 'القفزة المفاجئة إما موسمية أو خطأ ترحيل — المقارنة بالشهر السابق بتوضح.', en: 'A sudden jump is either seasonality or a posting error; comparing with the prior month shows which.' },
+          rows: []
+        });
+      }
+    });
+    return out;
+  }
+
+  /* ---------- generated questions with real answers ---------- */
+  function questions(table, profiles, rel, trips) {
+    var out = [];
+    function q(o) { out.push(o); }
+    var topEntity = profiles.filter(function (p) { return (p.cls === 'entity' || p.cls === 'category') && p.top.length && p.unique > 1; })
+      .sort(function (a, b) {
+        var sa = (a.cls === 'entity' ? 1000 : 0) + a.unique - a.top[0].pct * 10;
+        var sb = (b.cls === 'entity' ? 1000 : 0) + b.unique - b.top[0].pct * 10;
+        return sb - sa;
+      })[0];
+    if (topEntity) q({
+      q: { ar: 'إيه أكتر قيمة متكررة في الملف؟', en: 'What is the most repeated value in the file?' },
+      a: { ar: '"' + topEntity.top[0].value + '" في عمود "' + topEntity.header + '" اتكررت ' + topEntity.top[0].count + ' مرة (' + Math.round(topEntity.top[0].pct * 100) + '% من ' + topEntity.nonEmpty + ' صف غير فاضي).',
+           en: '"' + topEntity.top[0].value + '" in column "' + topEntity.header + '" appears ' + topEntity.top[0].count + ' times (' + Math.round(topEntity.top[0].pct * 100) + '% of ' + topEntity.nonEmpty + ' non-empty rows).' },
+      numbers: topEntity.top.slice(0, 5).map(function (t) { return { label: t.value, value: t.count + ' ×' }; }),
+      method: { ar: 'عدّ القيم المتطابقة في العمود بعد إزالة المسافات', en: 'Counted identical values after trimming spaces' },
+      rows: topEntity.rowsOf(topEntity.top[0].value).slice(0, 30)
+    });
+    var catP = profiles.filter(function (p) { return p.cls === 'category' && p.top.length; })[0];
+    if (catP) q({
+      q: { ar: 'أنهي فئة مسيطرة على البيانات؟', en: 'Which category dominates the data?' },
+      a: { ar: '"' + catP.top[0].value + '" مسيطرة على عمود "' + catP.header + '" بنسبة ' + Math.round(catP.top[0].pct * 100) + '%، وفي ' + catP.unique + ' فئة إجمالًا.',
+           en: '"' + catP.top[0].value + '" dominates "' + catP.header + '" at ' + Math.round(catP.top[0].pct * 100) + '%, out of ' + catP.unique + ' categories.' },
+      numbers: catP.top.map(function (t) { return { label: t.value, value: Math.round(t.pct * 100) + '%' }; }),
+      method: { ar: 'توزيع التكرار على فئات العمود', en: 'Frequency distribution across the column values' },
+      rows: []
+    });
+    if (rel.dimPairs.length) {
+      var dp = rel.dimPairs.slice().sort(function (a, b) { return b.top[0].count - a.top[0].count; })[0];
+      q({
+        q: { ar: 'إيه أكتر تركيبة بتتكرر بين عمودين؟', en: 'Which combination of two columns repeats most?' },
+        a: { ar: '"' + dp.top[0].a + '" + "' + dp.top[0].b + '" (' + dp.a.header + ' + ' + dp.b.header + ') اتكررت ' + dp.top[0].count + ' مرة، وفي ' + dp.combinations + ' تركيبة مختلفة من ' + dp.rows + ' صف.',
+             en: '"' + dp.top[0].a + '" + "' + dp.top[0].b + '" (' + dp.a.header + ' + ' + dp.b.header + ') appears ' + dp.top[0].count + ' times, across ' + dp.combinations + ' distinct combinations in ' + dp.rows + ' rows.' },
+        numbers: dp.top.slice(0, 5).map(function (t) { return { label: t.a + ' + ' + t.b, value: t.count + ' ×' }; }),
+        method: { ar: 'تجميع الصفوف حسب القيمتين مع بعض', en: 'Grouped rows by both values together' },
+        rows: []
+      });
+    }
+    var withOut = profiles.filter(function (p) { return p.numeric && p.numeric.outliers && p.numeric.outliers.length; })[0];
+    if (withOut) q({
+      q: { ar: 'فين القيم غير الطبيعية؟', en: 'Where are the unusual values?' },
+      a: { ar: 'في عمود "' + withOut.header + '" فيه ' + withOut.numeric.outliers.length + ' قيمة بره النطاق الطبيعي (من ' + Math.round(withOut.numeric.bounds.lo) + ' لـ ' + Math.round(withOut.numeric.bounds.hi) + ')، وأعلى قيمة ' + C.fmtNum(withOut.numeric.max, 0) + '.',
+           en: 'Column "' + withOut.header + '" has ' + withOut.numeric.outliers.length + ' values outside the normal range (' + Math.round(withOut.numeric.bounds.lo) + ' to ' + Math.round(withOut.numeric.bounds.hi) + '); the maximum is ' + C.fmtNum(withOut.numeric.max, 0) + '.' },
+      numbers: withOut.numeric.outliers.slice(0, 5).map(function (o) { return { label: 'Row ' + o.row, value: C.fmtNum(o.v, 2) }; }),
+      method: { ar: 'المدى الربيعي (Q1 − 1.5×IQR، Q3 + 1.5×IQR)', en: 'Interquartile range (Q1 − 1.5×IQR, Q3 + 1.5×IQR)' },
+      rows: withOut.numeric.outliers.map(function (o) { return o.row; })
+    });
+    if (rel.dimMeasures.length) {
+      var dm = rel.dimMeasures.slice().sort(function (a, b) { return (b.bestMean.mean / (b.worstMean.mean || 1)) - (a.bestMean.mean / (a.worstMean.mean || 1)); })[0];
+      if (dm && dm.bestMean && dm.worstMean) q({
+        q: { ar: 'إيه أكبر فرق بين مجموعتين؟', en: 'Where is the biggest difference between groups?' },
+        a: { ar: 'في "' + dm.dim.header + '" مقابل "' + dm.meas.header + '": "' + dm.bestMean.key + '" متوسطه ' + C.fmtNum(dm.bestMean.mean, 0) + ' و"' + dm.worstMean.key + '" متوسطه ' + C.fmtNum(dm.worstMean.mean, 0) + ' — فرق ' + (dm.worstMean.mean ? Math.round((dm.bestMean.mean / dm.worstMean.mean - 1) * 100) : 0) + '%.',
+             en: 'In "' + dm.dim.header + '" against "' + dm.meas.header + '": "' + dm.bestMean.key + '" averages ' + C.fmtNum(dm.bestMean.mean, 0) + ' and "' + dm.worstMean.key + '" averages ' + C.fmtNum(dm.worstMean.mean, 0) + ' — a gap of ' + (dm.worstMean.mean ? Math.round((dm.bestMean.mean / dm.worstMean.mean - 1) * 100) : 0) + '%.' },
+        numbers: dm.top.map(function (t) { return { label: t.key, value: C.fmtNum(t.mean || 0, 0) }; }),
+        method: { ar: 'متوسط المقياس داخل كل مجموعة', en: 'Mean of the measure inside each group' },
+        rows: []
+      });
+    }
+    var blanksCols = profiles.filter(function (p) { return p.blanks > 0; }).sort(function (a, b) { return b.blanks - a.blanks; });
+    if (blanksCols.length) q({
+      q: { ar: 'إيه المعلومات الناقصة؟', en: 'What information is missing?' },
+      a: { ar: blanksCols.length + ' عمود فيه خلايا فاضية. أكترهم "' + blanksCols[0].header + '" بـ' + blanksCols[0].blanks + ' خلية.',
+           en: blanksCols.length + ' columns have empty cells. The worst is "' + blanksCols[0].header + '" with ' + blanksCols[0].blanks + '.' },
+      numbers: blanksCols.slice(0, 6).map(function (p) { return { label: p.header, value: p.blanks + ' / ' + p.rows }; }),
+      method: { ar: 'عدّ الخلايا الفاضية لكل عمود', en: 'Counted empty cells per column' },
+      rows: []
+    });
+    if (rel.dateMeasures.length) {
+      var dms = rel.dateMeasures[0];
+      q({
+        q: { ar: 'إيه اتجاه البيانات مع الوقت؟', en: 'What is the trend over time?' },
+        a: { ar: '"' + dms.meas.header + '" مع "' + dms.date.header + '": من ' + C.fmtNum(dms.first.value, 0) + ' في ' + dms.first.key + ' لـ ' + C.fmtNum(dms.last.value, 0) + ' في ' + dms.last.key + ' (' + (dms.growth == null ? '—' : (dms.growth > 0 ? '+' : '') + Math.round(dms.growth * 100) + '%') + ')، بميل ' + C.fmtNum(dms.trend.slope, 0) + ' شهريًا.',
+             en: '"' + dms.meas.header + '" over "' + dms.date.header + '": ' + C.fmtNum(dms.first.value, 0) + ' in ' + dms.first.key + ' to ' + C.fmtNum(dms.last.value, 0) + ' in ' + dms.last.key + ' (' + (dms.growth == null ? '—' : (dms.growth > 0 ? '+' : '') + Math.round(dms.growth * 100) + '%') + '), slope ' + C.fmtNum(dms.trend.slope, 0) + ' per month.' },
+        numbers: dms.series.slice(-6).map(function (s) { return { label: s.key, value: C.fmtNum(s.value, 0) }; }),
+        method: { ar: 'تجميع شهري + انحدار خطي' + (dms.partial ? ' — الشهر الأخير غير مكتمل' : ''), en: 'Monthly aggregation + linear regression' + (dms.partial ? ' — last month is partial' : '') },
+        rows: []
+      });
+    }
+    if (rel.numCorr.length) {
+      var nc = rel.numCorr[0];
+      q({
+        q: { ar: 'فيه علاقة بين الأرقام في الأعمدة؟', en: 'Are any numeric columns related?' },
+        a: { ar: '"' + nc.a.header + '" و"' + nc.b.header + '" مرتبطين بمعامل ' + nc.r.toFixed(2) + ' على ' + nc.n + ' صف (' + (Math.abs(nc.r) > 0.7 ? 'علاقة قوية' : Math.abs(nc.r) > 0.4 ? 'علاقة متوسطة' : 'علاقة ضعيفة') + ').',
+             en: '"' + nc.a.header + '" and "' + nc.b.header + '" correlate at ' + nc.r.toFixed(2) + ' over ' + nc.n + ' rows (' + (Math.abs(nc.r) > 0.7 ? 'strong' : Math.abs(nc.r) > 0.4 ? 'moderate' : 'weak') + ').' },
+        numbers: rel.numCorr.slice(0, 4).map(function (x) { return { label: x.a.header + ' × ' + x.b.header, value: x.r.toFixed(2) }; }),
+        method: { ar: 'معامل ارتباط بيرسون على الصفوف اللي فيها القيمتين', en: 'Pearson correlation on rows where both values exist' },
+        rows: []
+      });
+    }
+    var ent = profiles.filter(function (p) { return p.cls === 'entity'; })[0];
+    if (ent) q({
+      q: { ar: 'كام كيان مختلف وكام حركة؟', en: 'How many unique entities versus transactions?' },
+      a: { ar: 'عمود "' + ent.header + '" فيه ' + ent.unique + ' قيمة مختلفة على ' + ent.nonEmpty + ' صف، يعني ' + ent.excess + ' صف زيادة عن عدد الكيانات الفريدة.',
+           en: 'Column "' + ent.header + '" has ' + ent.unique + ' distinct values across ' + ent.nonEmpty + ' rows, so ' + ent.excess + ' rows beyond the unique entity count.' },
+      numbers: ent.top.slice(0, 6).map(function (t) { return { label: t.value, value: t.count + ' ×' }; }),
+      method: { ar: 'القيم الفريدة مقابل عدد الصفوف', en: 'Distinct values versus row count' },
+      rows: []
+    });
+    return out;
+  }
+
+  /* ---------- cross-table links ---------- */
+  function links(tables) {
+    var out = [];
+    for (var i = 0; i < tables.length; i++) {
+      for (var j = i + 1; j < tables.length; j++) {
+        var A = tables[i], B = tables[j];
+        A.columns.forEach(function (ca) {
+          if (ca.kind === 'money' || ca.kind === 'qty' || ca.kind === 'date') return;
+          var setA = new Set(A.rows.map(function (r) { return C.norm(r[ca.key]); }).filter(Boolean));
+          if (setA.size < 2 || setA.size > 3000) return;
+          B.columns.forEach(function (cb) {
+            if (cb.kind === 'money' || cb.kind === 'qty' || cb.kind === 'date') return;
+            var setB = new Set(B.rows.map(function (r) { return C.norm(r[cb.key]); }).filter(Boolean));
+            if (setB.size < 2) return;
+            var inter = 0;
+            setA.forEach(function (v) { if (setB.has(v)) inter++; });
+            var jac = inter / (setA.size + setB.size - inter);
+            if (inter >= 2 && jac >= 0.3) out.push({ a: A.fileName, ca: ca.header, b: B.fileName, cb: cb.header, overlap: inter, jaccard: jac });
+          });
+        });
+      }
+    }
+    return out.sort(function (x, y) { return y.jaccard - x.jaccard; }).slice(0, 12);
+  }
+
+  function analyze(tables) {
+    var perTable = tables.map(function (t) {
+      var profiles = t.columns.filter(function (c) { return c.field !== 'ignore'; }).map(function (c) { return profileColumn(t, c); });
+      var rel = relationships(t, profiles);
+      var trips = triples(t, profiles);
+      return { table: t, profiles: profiles, rel: rel, triples: trips, anomalies: anomalies(t, profiles, rel), questions: questions(t, profiles, rel, trips) };
+    });
+    var totalRows = tables.reduce(function (a, t) { return a + t.rows.length; }, 0);
+    var totalCols = tables.reduce(function (a, t) { return a + t.columns.length; }, 0);
+    var cells = 0, filled = 0;
+    perTable.forEach(function (pt) { pt.profiles.forEach(function (p) { cells += p.rows; filled += p.nonEmpty; }); });
+    var classes = {};
+    perTable.forEach(function (pt) { pt.profiles.forEach(function (p) { classes[p.cls] = (classes[p.cls] || 0) + 1; }); });
+    return {
+      perTable: perTable,
+      overview: {
+        tables: tables.length, rows: totalRows, columns: totalCols, cells: cells, filled: filled,
+        fillRate: cells ? filled / cells : 0, classes: classes,
+        entities: perTable.map(function (pt) {
+          var e = pt.profiles.filter(function (p) { return p.cls === 'entity'; })[0];
+          return e ? { header: e.header, unique: e.unique, rows: e.nonEmpty } : null;
+        }).filter(Boolean)
+      },
+      links: links(tables),
+      anomalies: perTable.reduce(function (a, pt) { return a.concat(pt.anomalies); }, []),
+      questions: perTable.reduce(function (a, pt) { return a.concat(pt.questions); }, [])
+    };
+  }
+
+  return { analyze: analyze, profileColumn: profileColumn, relationships: relationships, classOf: classOf };
+})();
+if (typeof module !== 'undefined') module.exports = BI.deep;
+
+/* 14-ui-deep.js */
+/* Deep-analysis tab: overview, columns, relationships, patterns, generated questions. */
+(function () {
+  'use strict';
+  var U = BI.ui, S = U.S, C = BI.core, F = C.fmtNum, P = C.fmtPct;
+  function t(k) { return BI.i18n.t(k, S.lang); }
+  function d(k) { return BI.i18n.deepT(k, S.lang); }
+  function esc(s) { return U.esc(s); }
+  function money(n) { return U.money(n); }
+  function card(title, body, opts) { return U.card(title, body, opts); }
+  function L(a, b) { return S.lang === 'ar' ? a : b; }
+  function clsChip(c) { return '<span class="pill cls cls-' + c + '">' + esc(d('cls_' + c)) + '</span>'; }
+  function stat(l, v) { return '<div class="st"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>'; }
+
+  function subNav() {
+    var tabs = [['dOverview', d('dOverview')], ['dColumns', d('dColumns')], ['dRelations', d('dRelations')], ['dPatterns', d('dPatterns')], ['dQuestions', d('dQuestions')]];
+    return '<div class="subnav">' + tabs.map(function (x) {
+      return '<button class="subtab' + ((S.deepTab || 'dOverview') === x[0] ? ' on' : '') + '" data-action="deep-tab" data-t="' + x[0] + '">' + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function overview() {
+    var ov = S.deep.overview;
+    var cls = Object.keys(ov.classes).map(function (k) { return stat(d('cls_' + k), ov.classes[k]); }).join('');
+    var tables = S.deep.perTable.map(function (pt) {
+      var mix = {};
+      pt.profiles.forEach(function (p) { mix[p.cls] = (mix[p.cls] || 0) + 1; });
+      return [pt.table.fileName + ' · ' + pt.table.sheetName, pt.table.rows.length, pt.profiles.length,
+        Object.keys(mix).map(function (k) { return mix[k] + ' ' + d('cls_' + k); }).join(' · ')];
+    });
+    var linksHtml = S.deep.links.length ? U.table([L('الملف', 'File'), L('العمود', 'Column'), L('بيرتبط بـ', 'Links to'), L('تطابق', 'Overlap')],
+      S.deep.links.map(function (l) { return [l.a + ' · ' + l.ca, '', l.b + ' · ' + l.cb, l.overlap + ' (' + Math.round(l.jaccard * 100) + '%)']; })) : '<div class="empty">' + esc(L('مفيش أعمدة مشتركة بين الملفات', 'No shared columns between files')) + '</div>';
+    return card(d('dOverview'), '<div class="stat-row">' + stat(L('الملفات', 'Files'), ov.tables) + stat(L('الصفوف', 'Rows'), F(ov.rows, 0)) +
+      stat(L('الأعمدة', 'Columns'), ov.columns) + stat(L('نسبة الامتلاء', 'Fill rate'), P(ov.fillRate)) + '</div>' +
+      '<div class="stat-row" style="margin-top:8px">' + cls + '</div>' +
+      '<p class="muted">' + esc(L('كل رقم هنا محسوب من الصفوف اللي رفعتها، ومفيش أي تقدير.', 'Every number here is computed from the rows you uploaded; nothing is estimated.')) + '</p>') +
+      card(L('الملفات والأعمدة', 'Files and columns'), U.table([L('الملف', 'File'), L('صفوف', 'Rows'), L('أعمدة', 'Columns'), L('الأنواع', 'Types')], tables)) +
+      card(d('links'), linksHtml);
+  }
+
+  function columnCard(pt, p) {
+    var head = '<div class="colh"><div><span class="colname">' + esc(p.header) + '</span>' + clsChip(p.cls) +
+      '<span class="colfield">' + esc(BI.semantic.label(p.field, S.lang)) + '</span></div>' +
+      '<div class="colmeta">' + p.rows + ' ' + esc(d('sRows')) + '</div></div>';
+    var base = '<div class="stat-row small">' + stat(d('sNonEmpty'), F(p.nonEmpty, 0)) + stat(d('sUnique'), F(p.unique, 0)) +
+      stat(d('sExcess'), F(p.excess, 0)) + stat(d('sBlanks'), F(p.blanks, 0)) + '</div>';
+    var body = '';
+
+    if (p.numeric) {
+      var n = p.numeric;
+      body += '<div class="stat-row small">' + stat(d('sSum'), F(n.sum, 0)) + stat(d('sMean'), F(n.mean, 2)) + stat(d('sMedian'), F(n.median, 2)) +
+        stat(d('sMin'), F(n.min, 2)) + stat(d('sMax'), F(n.max, 2)) + stat(d('sSd'), F(n.sd, 2)) + '</div>';
+      if (p.hist && p.hist.length > 1) {
+        body += '<div class="hist">' + p.hist.map(function (b) {
+          var max = Math.max.apply(null, p.hist.map(function (x) { return x.count; })) || 1;
+          return '<div class="hcol" title="' + F(b.from, 0) + ' – ' + F(b.to, 0) + ': ' + b.count + '"><div class="hbar" style="height:' + Math.max(4, b.count / max * 100) + '%"></div><span>' + U.fmtShort(b.from) + '</span></div>';
+        }).join('') + '</div>';
+      }
+      if (n.outliers && n.outliers.length) {
+        body += '<div class="ib-l">' + esc(d('sOutliers')) + ' (' + n.outliers.length + ')</div>' +
+          U.table([L('الصف', 'Row'), L('القيمة', 'Value')], n.outliers.slice(0, 8).map(function (o) { return [o.row, F(o.v, 2)]; }));
+      }
+      if (n.topRows) {
+        body += '<div class="ib-l">' + esc(d('sTopRows')) + '</div>' + U.table([L('الصف', 'Row'), L('القيمة', 'Value')], n.topRows.map(function (o) { return [o.row, F(o.v, 2)]; }));
+      }
+      if (p.unparsed) body += '<p class="note">' + esc(L(p.unparsed + ' خلية نص في عمود رقمي', p.unparsed + ' non-numeric cells in a numeric column')) + '</p>';
+    }
+
+    if (p.dates) {
+      var dd = p.dates;
+      body += '<div class="stat-row small">' + stat(d('sMin'), dd.min ? C.isoDate(dd.min) : '—') + stat(d('sMax'), dd.max ? C.isoDate(dd.max) : '—') +
+        stat(d('sSpan'), F(dd.spanDays, 0)) + stat(d('sPerDay'), F(dd.perDay.length, 0)) + stat(d('sPerMonth'), F(dd.perMonth.length, 0)) +
+        stat(d('sRepeated'), F(dd.repeatedDays, 0)) + '</div>';
+      if (dd.perMonth.length > 1) body += U.lineChart(dd.perMonth.map(function (x) { return { key: x.key, value: x.count }; }), { dim: 'deepMonth', height: 130 });
+      body += '<div class="ib-l">' + esc(d('sWeekday')) + '</div>' + U.barChart(['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'].map(function (lbl, i) {
+        return { key: L(lbl, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i]), value: dd.weekday[i] };
+      }), { dim: 'deepWeekday', height: 120 });
+      if (dd.gaps && dd.gaps.length) body += '<div class="ib-l">' + esc(d('sGaps')) + '</div>' + U.table([L('من', 'From'), L('إلى', 'To'), L('أيام', 'Days')], dd.gaps.map(function (g) { return [g.from, g.to, g.days]; }));
+    }
+
+    if (p.ids) {
+      body += '<div class="stat-row small">' + stat(d('sInvalid'), p.ids.invalidCount) + stat(L('مرات متكررة', 'Repeated values'), (p.ids.repeated || []).length) + '</div>';
+      if (p.ids.repeated && p.ids.repeated.length) body += '<div class="ib-l">' + esc(d('sRepeated')) + '</div>' + U.table([L('القيمة', 'Value'), L('مرات', 'Times')], p.ids.repeated.slice(0, 6).map(function (r) { return [r.value, r.count]; }));
+      if (p.ids.invalid && p.ids.invalid.length) body += '<div class="ib-l">' + esc(d('sInvalid')) + '</div>' + U.table([L('الصف', 'Row'), L('القيمة', 'Value')], p.ids.invalid.slice(0, 8).map(function (r) { return [r.row, r.value]; }));
+      if (p.ids.normalizedRepeats && p.ids.normalizedRepeats.length) body += '<div class="ib-l">' + esc(L('نفس الرقم بأشكال مختلفة', 'Same number, different formats')) + '</div>' +
+        U.table([L('الرقم', 'Number'), L('الصفوف', 'Rows')], p.ids.normalizedRepeats.slice(0, 6).map(function (r) { return [r.value, r.rows.join(', ')]; }));
+    }
+
+    if (p.cls === 'text' || p.cls === 'entity' || p.cls === 'category') {
+      if (p.top && p.top.length && p.unique > 1) {
+        body += U.barChart(p.top.slice(0, 7).map(function (x) { return { key: x.value, value: x.count }; }), { dim: 'deepValue:' + pt.table.id + ':' + p.key, height: 130 });
+        body += U.table([L('القيمة', 'Value'), L('العدد', 'Count'), L('النسبة', 'Share')], p.top.map(function (x) { return [x.value, x.count, P(x.pct)]; }));
+      }
+      if (p.bottom && p.bottom.length) body += '<div class="ib-l">' + esc(d('sLeast')) + '</div>' +
+        U.table([L('القيمة', 'Value'), L('العدد', 'Count')], p.bottom.map(function (x) { return [x.value, x.count]; }));
+      if (p.text) {
+        if (p.text.variantCount) body += '<div class="ib-l">' + esc(d('sVariants')) + ' (' + p.text.variantCount + ')</div>' +
+          U.table([L('الشكل', 'Form'), L('الأشكال', 'Variants')], p.text.variants.slice(0, 8).map(function (v) { return [v.key, v.variants.join(' / ')]; }));
+        if (p.text.commonWords && p.text.commonWords.length && p.cls === 'text') body += '<div class="ib-l">' + esc(d('sWords')) + '</div>' +
+          '<div class="chips-inline">' + p.text.commonWords.map(function (w) { return '<span class="chip sm">' + esc(w.word) + ' · ' + w.count + '</span>'; }).join('') + '</div>';
+      }
+    }
+
+    return '<article class="colcard">' + head + base + body + '</article>';
+  }
+
+  function columns() {
+    var tables = S.deep.perTable;
+    var ti = S.deepTable || 0;
+    var pt = tables[Math.min(ti, tables.length - 1)];
+    if (!pt) return '<div class="empty">' + esc(t('noData')) + '</div>';
+    var picker = tables.length > 1 ? '<div class="segbar">' + tables.map(function (x, i) {
+      return '<button class="seg' + (i === Math.min(ti, tables.length - 1) ? ' on' : '') + '" data-action="deep-table" data-i="' + i + '">' + esc(x.table.fileName) + '</button>';
+    }).join('') + '</div>' : '';
+    var intro = pt.table.rows.length <= 3 ? '' : (pt.profiles.length === 1 ? '<p class="muted">' + esc(d('singleColumnNote')) + '</p>' : '');
+    return picker + intro + pt.profiles.map(function (p) { return columnCard(pt, p); }).join('');
+  }
+
+  function relations() {
+    var tables = S.deep.perTable;
+    var ti = Math.min(S.deepTable || 0, tables.length - 1);
+    var pt = tables[ti];
+    if (!pt) return '<div class="empty">' + esc(t('noData')) + '</div>';
+    var picker = tables.length > 1 ? '<div class="segbar">' + tables.map(function (x, i) {
+      return '<button class="seg' + (i === ti ? ' on' : '') + '" data-action="deep-table" data-i="' + i + '">' + esc(x.table.fileName) + '</button>';
+    }).join('') + '</div>' : '';
+    var rel = pt.rel;
+    if (!rel.dimMeasures.length && !rel.dimPairs.length && !rel.dateMeasures.length && !rel.numCorr.length)
+      return picker + '<div class="empty">' + esc(L('الملف ده مش فيه أعمدة كفاية للعلاقات — عمود واحد بيتم تحليله بالكامل في تبويب الأعمدة.',
+        'This file does not have enough columns for relationships — a single column is fully analysed in the Columns tab.')) + '</div>';
+
+    var dmHtml = rel.dimMeasures.slice(0, 6).map(function (x) {
+      return card(x.dim.header + ' ' + d('measureOn') + ' ' + x.meas.header,
+        '<div class="stat-row small">' + stat(L('مجموعات', 'Groups'), x.groups) + stat(L('المجموع', 'Total'), F(x.total, 0)) +
+        stat(L('أعلى مجموعة', 'Top group'), esc(x.top[0].key)) + stat(L('تركيز أعلى ٣', 'Top-3 share'), P(x.share)) + '</div>' +
+        U.table([d('sGroup'), d('sCount'), L('المجموع', 'Sum'), L('المتوسط', 'Mean')],
+          x.top.map(function (g) { return [g.key, g.count, F(g.sum, 0), F(g.mean || 0, 2)]; })) +
+        (x.bestMean && x.worstMean ? '<p class="note">' + esc(L('أعلى متوسط: ' + x.bestMean.key + ' (' + F(x.bestMean.mean, 2) + ') — أقل متوسط: ' + x.worstMean.key + ' (' + F(x.worstMean.mean, 2) + ')',
+          'Highest mean: ' + x.bestMean.key + ' (' + F(x.bestMean.mean, 2) + ') — lowest: ' + x.worstMean.key + ' (' + F(x.worstMean.mean, 2) + ')')) + '</p>' : ''));
+    }).join('');
+
+    var dpHtml = rel.dimPairs.slice(0, 4).map(function (x) {
+      return card(x.a.header + ' × ' + x.b.header,
+        '<div class="stat-row small">' + stat(L('تركيبات مختلفة', 'Distinct combos'), x.combinations) + stat(L('صفوف', 'Rows'), x.rows) +
+        stat(L('تركيبات مرة واحدة', 'Seen once'), x.exclusive) + stat(L('تغطية', 'Coverage'), P(x.coverage)) + '</div>' +
+        U.table([x.a.header, x.b.header, d('sCount')], x.top.map(function (c) { return [c.a, c.b, c.count]; })));
+    }).join('');
+
+    var dmDateHtml = rel.dateMeasures.slice(0, 3).map(function (x) {
+      return card(x.meas.header + ' ' + L('مع الوقت', 'over time') + ' (' + x.date.header + ')',
+        U.lineChart(x.series.map(function (s) { return { key: s.key, value: s.value }; }), { dim: 'deepMonth', height: 140 }) +
+        '<div class="stat-row small">' + stat(L('أول شهر', 'First'), x.first.key + ': ' + F(x.first.value, 0)) +
+        stat(L('آخر شهر', 'Last'), x.last.key + ': ' + F(x.last.value, 0)) +
+        stat(L('التغير', 'Change'), x.growth == null ? '—' : (x.growth > 0 ? '+' : '') + P(x.growth)) +
+        stat('R²', x.trend.r2.toFixed(2)) + '</div>');
+    }).join('');
+
+    var corrHtml = rel.numCorr.length ? card(d('corrTitle'), U.table([L('عمود', 'Column'), L('عمود', 'Column'), 'r', L('صفوف', 'Rows')],
+      rel.numCorr.slice(0, 6).map(function (x) { return [x.a.header, x.b.header, x.r.toFixed(2), x.n]; }))) : '';
+
+    var tripHtml = pt.triples.length ? card(d('triplesTitle'), pt.triples.map(function (tr) {
+      return '<div class="trip"><div class="trip-h">' + tr.cols.map(function (c) { return esc(c.header); }).join(' × ') + ' — ' + tr.combinations + ' ' + esc(d('sCombos')) + '</div>' +
+        U.table(tr.cols.map(function (c) { return c.header; }).concat([d('sCount')]).concat(tr.meas ? [L('المجموع', 'Sum')] : []),
+          tr.top.map(function (x) {
+            var parts = x.key.split(' | ');
+            return parts.concat([x.count]).concat(tr.meas ? [F(x.sum, 0)] : []);
+          })) + '</div>';
+    }).join('')) : '';
+
+    return picker + dmHtml + dpHtml + dmDateHtml + corrHtml + tripHtml;
+  }
+
+  function patterns() {
+    var tables = S.deep.perTable;
+    var ti = Math.min(S.deepTable || 0, tables.length - 1);
+    var pt = tables[ti];
+    if (!pt) return '<div class="empty">' + esc(t('noData')) + '</div>';
+    var picker = tables.length > 1 ? '<div class="segbar">' + tables.map(function (x, i) {
+      return '<button class="seg' + (i === ti ? ' on' : '') + '" data-action="deep-table" data-i="' + i + '">' + esc(x.table.fileName) + '</button>';
+    }).join('') + '</div>' : '';
+    if (!pt.anomalies.length) return picker + '<div class="empty">' + esc(L('مفيش أنماط غير طبيعية واضحة', 'No clear anomalies found')) + '</div>';
+    return picker + pt.anomalies.map(function (a) {
+      return '<article class="anom anom-' + a.severity + '"><header><span class="pill ' + (a.kind === 'confirmed' ? 'ok' : 'warn') + '">' + esc(d(a.kind)) + '</span>' +
+        '<span class="pill ' + a.severity + '">' + esc(t(a.severity)) + '</span></header>' +
+        '<p class="anom-t">' + esc(a[S.lang]) + '</p>' +
+        '<p class="anom-w">' + esc(a.why[S.lang]) + '</p>' +
+        (a.rows && a.rows.length ? '<p class="muted">' + esc(L('الصفوف: ', 'Rows: ') + a.rows.slice(0, 20).join(', ')) + '</p>' : '') + '</article>';
+    }).join('');
+  }
+
+  function questions() {
+    var all = S.deep.questions;
+    if (!all.length) return '<div class="empty">' + esc(L('مفيش أسئلة اتولدت من البيانات دي', 'No questions could be generated from this data')) + '</div>';
+    return all.map(function (q) {
+      return '<article class="qa"><div class="qa-q">' + esc(q.q[S.lang]) + '</div>' +
+        '<div class="qa-a">' + esc(q.a[S.lang]) + '</div>' +
+        (q.numbers && q.numbers.length ? '<ul class="nums">' + q.numbers.map(function (n) { return '<li><span>' + esc(n.label) + '</span><b>' + esc(n.value) + '</b></li>'; }).join('') + '</ul>' : '') +
+        '<div class="qa-m"><b>' + esc(t('method')) + ':</b> ' + esc(q.method[S.lang]) + '</div>' +
+        (q.rows && q.rows.length ? '<div class="qa-m">' + esc(L('الصفوف: ', 'Rows: ') + q.rows.slice(0, 24).join(', ')) + '</div>' : '') + '</article>';
+    }).join('');
+  }
+
+  U.deepTab = function () {
+    if (!S.deep) return '<div class="empty">' + esc(t('noData')) + '</div>';
+    var sub = S.deepTab || 'dOverview';
+    var body = sub === 'dOverview' ? overview() : sub === 'dColumns' ? columns() : sub === 'dRelations' ? relations() : sub === 'dPatterns' ? patterns() : questions();
+    return subNav() + body;
+  };
+
+  Object.assign(U, { deepSubNav: subNav, deepOverview: overview, deepColumns: columns, deepRelations: relations, deepPatterns: patterns, deepQuestions: questions });
 })();
 </script>
 </body>
